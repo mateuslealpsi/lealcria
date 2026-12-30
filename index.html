@@ -25,7 +25,21 @@ a:focus-visible{outline:3px solid #F1A341;outline-offset:3px}
 #contato a:focus-visible{outline-color:#11151E}
 svg text{font-family:Inter,system-ui,sans-serif}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.lv-cabeca{transform-origin:300px 519px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.lv-olho{transform-origin:516px 124px}
+.lv-sobrancelha,.lv-olhar{transition:transform .35s ease-out}
+.curioso .lv-cabeca{transform:rotate(-3.5deg)}
+.curioso .lv-sobrancelha{transform:translateY(-10px)}
+.anima .lv-l{opacity:0;transform:translateY(40px)}
+.anima .lv-entra{transform:translateX(-640px)}
+.anima .pronto .lv-l{animation:lv-l .6s ease-out forwards}
+.anima .pronto .lv-entra{animation:lv-entra 1.1s cubic-bezier(.2,.8,.25,1) .5s forwards}
+.anima .pronto .lv-olho{animation:lv-pisca 5.5s linear 1.9s infinite}
+@keyframes lv-l{to{opacity:1;transform:none}}
+@keyframes lv-entra{to{transform:none}}
+@keyframes lv-pisca{0%,3%,6%,9%,60%,63%,100%{transform:none}1.5%,7.5%,61.5%{transform:scaleY(.08)}}
 </style>
+<script>if(matchMedia('(prefers-reduced-motion:no-preference)').matches)document.documentElement.classList.add('anima')</script>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #11151E; background: #F6F1EA; font-size: 18px; line-height: 1.55">
@@ -54,7 +68,11 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0">
-<img src="img/simbolo-escuro.png" alt="Símbolo da Lealcria: um cachorro salsicha de pelagem malhada dentro da letra L" style="display: block; width: 100%; max-width: 500px; height: auto; margin: 0 0 72px auto">
+<svg id="logo-vivo" viewBox="0 0 771 670" role="img" aria-label="Símbolo da Lealcria: um cachorro salsicha de pelagem malhada dentro da letra L" style="display: block; width: 100%; max-width: 500px; height: auto; margin: 0 0 72px auto; overflow: visible">
+<defs><clipPath id="corte"><rect x="150" y="-60" width="760" height="583"></rect></clipPath></defs>
+<g clip-path="url(#corte)"><g class="lv-entra"><g class="lv-cabeca"><image href="img/logo-cachorro.webp" x="0" y="0" width="771" height="669"></image><g class="lv-sobrancelha"><image href="img/logo-sobrancelha.webp" x="457" y="51" width="118" height="62"></image></g><g class="lv-olhar"><g class="lv-olho"><image href="img/logo-olho.webp" x="498" y="101" width="38" height="46"></image></g></g></g></g></g>
+<g class="lv-l"><image href="img/logo-l.webp" x="0" y="9" width="638" height="661"></image></g>
+</svg>
 </div>
 </section>
 </div>
@@ -228,5 +246,28 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
 <footer style="background: #11151E; color: #D8D4D1; font-size: 16px"><div style="max-width: 1120px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px"><span>Lealcria. Campo Mourão, Paraná</span></div></footer>
 </div>
+<script>
+(function(){
+  var logo=document.getElementById('logo-vivo');
+  if(!document.documentElement.classList.contains('anima'))return;
+  var olhar=logo.querySelector('.lv-olhar'),volta;
+  function curioso(){logo.classList.add('curioso');clearTimeout(volta);volta=setTimeout(function(){logo.classList.remove('curioso')},1500)}
+  function comeca(){if(logo.classList.contains('pronto'))return;logo.classList.add('pronto');setTimeout(curioso,2300)}
+  function espera(){
+    if(!('IntersectionObserver' in window))return comeca();
+    var o=new IntersectionObserver(function(v){if(v.some(function(e){return e.isIntersecting})){o.disconnect();comeca()}},{threshold:.35});
+    o.observe(logo);
+  }
+  Promise.all([].map.call(logo.querySelectorAll('image'),function(i){return new Promise(function(ok){var m=new Image();m.onload=m.onerror=ok;m.src=i.getAttribute('href')})})).then(espera);
+  setTimeout(espera,3000);
+  logo.addEventListener('pointerenter',curioso);
+  logo.addEventListener('click',curioso);
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    var r=logo.getBoundingClientRect(),x=e.clientX-(r.left+r.width*.67),y=e.clientY-(r.top+r.height*.19),d=Math.max(Math.hypot(x,y),60);
+    olhar.style.transform='translate('+(x/d*7).toFixed(1)+'px,'+(y/d*6).toFixed(1)+'px)';
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
