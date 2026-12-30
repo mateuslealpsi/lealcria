@@ -28,10 +28,10 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .lv-cabeca{transform-origin:300px 519px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .lv-olho{transform-origin:516px 124px}
 .lv-sobrancelha,.lv-olhar{transition:transform .35s ease-out}
-.lv-lingua{transform-origin:704px 222px;transform:scale(.3,0);opacity:0;transition:transform .28s ease-in,opacity .05s linear .24s}
+.lv-lingua{transform-origin:704px 222px;transform:scale(.3,0);opacity:0;transition:transform .12s ease-in,opacity .03s linear .1s}
 .lv-balanco{transform-origin:704px 222px}
-.lambe .lv-lingua{transform:none;opacity:1;transition:transform .32s cubic-bezier(.3,1.5,.5,1),opacity .05s}
-.lambe .lv-balanco{animation:lv-balanco .36s ease-in-out .3s 5 alternate}
+.lambe .lv-lingua{transform:none;opacity:1;transition:transform .14s cubic-bezier(.3,1.5,.5,1),opacity .03s}
+.lambe .lv-balanco{animation:lv-balanco .14s ease-in-out .14s 2 alternate}
 @keyframes lv-balanco{to{transform:rotate(-5deg) scaleY(.9)}}
 .curioso .lv-cabeca{transform:rotate(-3.5deg)}
 .curioso .lv-sobrancelha{transform:translateY(-10px)}
@@ -75,7 +75,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <div style="flex: 1 1 420px; min-width: 0">
 <svg id="logo-vivo" viewBox="0 0 771 670" role="img" aria-label="Símbolo da Lealcria: um cachorro salsicha de pelagem malhada dentro da letra L" style="display: block; width: 100%; max-width: 500px; height: auto; margin: 0 0 72px auto; overflow: visible">
 <defs><clipPath id="corte"><rect x="150" y="-60" width="760" height="583"></rect></clipPath></defs>
-<g clip-path="url(#corte)"><g class="lv-entra"><g class="lv-cabeca"><g class="lv-lingua"><g class="lv-balanco"><path d="M676 226C682 250 690 272 698 296C704 316 716 326 731 322C747 317 752 302 747 284C741 262 734 242 724 223L700 214Z" fill="#EE7F92"></path><path d="M706 240C711 260 717 278 724 298" fill="none" stroke="#C9566C" stroke-width="5" stroke-linecap="round"></path></g></g><image href="img/logo-cachorro.webp" x="0" y="0" width="771" height="669"></image><g class="lv-sobrancelha"><image href="img/logo-sobrancelha.webp" x="457" y="51" width="118" height="62"></image></g><g class="lv-olhar"><g class="lv-olho"><image href="img/logo-olho.webp" x="498" y="101" width="38" height="46"></image></g></g></g></g></g>
+<g clip-path="url(#corte)"><g class="lv-entra"><g class="lv-cabeca"><image href="img/logo-cachorro.webp" x="0" y="0" width="771" height="669"></image><g class="lv-lingua"><g class="lv-balanco"><path d="M676 226C682 250 690 272 698 296C704 316 716 326 731 322C747 317 752 302 747 284C741 262 734 242 724 223L700 214Z" fill="#EE7F92"></path><path d="M706 240C711 260 717 278 724 298" fill="none" stroke="#C9566C" stroke-width="5" stroke-linecap="round"></path></g></g><image href="img/logo-boca.webp" x="655" y="175" width="80" height="87"></image><g class="lv-sobrancelha"><image href="img/logo-sobrancelha.webp" x="457" y="51" width="118" height="62"></image></g><g class="lv-olhar"><g class="lv-olho"><image href="img/logo-olho.webp" x="498" y="101" width="38" height="46"></image></g></g></g></g></g>
 <g class="lv-l"><image href="img/logo-l.webp" x="0" y="9" width="638" height="661"></image></g>
 </svg>
 </div>
@@ -257,7 +257,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   if(!document.documentElement.classList.contains('anima'))return;
   var olhar=logo.querySelector('.lv-olhar'),volta;
   var guarda;
-  function lambe(){logo.classList.add('lambe');clearTimeout(guarda);guarda=setTimeout(function(){logo.classList.remove('lambe')},2100)}
+  function lambe(){logo.classList.add('lambe');clearTimeout(guarda);guarda=setTimeout(function(){logo.classList.remove('lambe')},480)}
   function curioso(){lambe();logo.classList.add('curioso');clearTimeout(volta);volta=setTimeout(function(){logo.classList.remove('curioso')},1500)}
   function comeca(){if(logo.classList.contains('pronto'))return;logo.classList.add('pronto');setTimeout(curioso,2300);setInterval(function(){if(!document.hidden)lambe()},9000)}
   function espera(){
